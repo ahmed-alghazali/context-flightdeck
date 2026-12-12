@@ -43,11 +43,24 @@ Built for **OpenCode** (via context-mode's in-process adapter), it gives you a r
 
 ## 📸 Screenshots
 
-### Overview — KPI Strip, Tool-Call Stream & Bloat Culprits
+### Overview — KPI Strip, Tool-Call Stream, Bloat Culprits, Search & Rules
 ![Overview](docs/screenshot-overview.png)
 
-### Inspector — Searchable Trimmed-Output & Call Detail
+*The full flight deck: live KPI strip (Raw/Kept/Savings/Calls), LIVE/DEMO toggle, tool-call stream with 200 recent calls (color-coded bytes, savings %, status badges), noise culprit leaderboard ranked by total raw output, searchable inspector with FTS5, and noise rules with toggle switches.*
+
+---
+
+### Inspector — Searchable Trimmed-Output & Call Detail Panel
 ![Inspector](docs/screenshot-inspector.png)
+
+*Search for "inspect" → results table → click row opens right-side detail panel showing raw vs kept vs returned bytes, savings %, full trimmed body (5KB), and all metadata (session, worktree, agent, timestamps, call ID).*
+
+---
+
+### Noise Rules — Live Rule List with Evaluator & Exports
+![Noise Rules](docs/screenshot-rules.png)
+
+*8 built-in noise rules (lock files, build output, node_modules, logs…) with pattern, threshold, action badge (trim/drop/redirect), toggle switch, and description. One-click Markdown/JSON export. POST `/api/noise-rules/evaluate` tests any payload live.*
 
 ---
 
@@ -104,7 +117,8 @@ context-flightdeck/
 │   └── noise-rules.ts      # 8 built-in noise rules + evaluator
 ├── docs/
 │   ├── screenshot-overview.png
-│   └── screenshot-inspector.png
+│   ├── screenshot-inspector.png
+│   └── screenshot-rules.png
 ├── package.json
 └── tsconfig.json
 ```
